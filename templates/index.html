@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Laptop Price Predictor</title>
+
+    <style>
+        :root {
+            --bg-img: url("/static/images/background_image.jpg");
+        }
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+body{
+    background:
+        linear-gradient(rgba(5,15,40,0.35), rgba(5,15,40,0.35)),
+        var(--bg-img);
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    color:white;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+}
+
+.container{
+    display:flex;
+    width:100%;
+    height:100vh;
+}
+
+.sidebar{
+    width:260px;
+
+    background:#081427;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+
+    padding:40px 25px;
+
+    border-right:1px solid rgba(255,255,255,0.1);
+}
+
+.logo-area h1{
+    font-size:1.3rem;
+    font-weight:700;
+    letter-spacing:1.5px;
+    line-height:1.3;
+    margin-bottom:50px;
+    text-transform:uppercase;
+    color:white;
+}
+
+.nav-menu{
+    display:flex;
+    flex-direction:column;
+    gap:45px;
+}
+
+.nav-item{
+    text-decoration:none;
+    color:#cbd5e0;
+
+    background:rgba(255,255,255,0.08);
+
+    padding:14px 20px;
+
+    border-radius:8px;
+
+    font-size:0.95rem;
+    font-weight:500;
+
+    transition:all .3s ease;
+}
+
+.nav-item:hover{
+    background:rgba(58,74,133,.6);
+    color:white;
+    transform:translateX(5px);
+}
+@media(max-width:900px){
+
+    .container{
+        flex-direction:column;
+        height: 100vh;
+    }
+
+    .sidebar{
+        width:100%;
+        height:auto;
+    }
+
+    .content{
+        flex:1;
+        padding:25px 60px;
+        overflow:hidden;
+        height:100vh;
+        background:transparent;
+    }
+}
+
+.content{
+    flex:1;
+    padding:25px 60px;
+    overflow-y:auto;
+    height:100vh;
+    background:transparent;
+}
+
+.card{
+    flex:1;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(10,20,50,.97),
+            rgba(0,15,45,.97)
+        );
+
+    border-radius:35px;
+
+    padding:30px;
+
+    border:1px solid rgba(255,255,255,.05);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.6);
+
+    height:calc(100vh - 50px);
+}
+
+.predictor-container{
+    height:calc(100% - 100px);
+
+    overflow-y:auto;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(50,80,160,.9),
+            rgba(5,25,70,.95)
+        );
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+        inset 0 0 40px rgba(255,255,255,.05),
+        inset 0 0 80px rgba(0,0,0,.4);
+}
+
+.predictor-container::-webkit-scrollbar{
+    width:12px;
+}
+
+.predictor-container::-webkit-scrollbar-track{
+    background:rgba(255,255,255,.15);
+    border-radius:20px;
+}
+
+.predictor-container::-webkit-scrollbar-thumb{
+    background:#5d7fcf;
+    border-radius:20px;
+}
+
+.predictor-container::-webkit-scrollbar-thumb:hover{
+    background:#7597ea;
+}
+
+.card-header{
+    background:linear-gradient(90deg,#16203d,#0d142b);
+    border-radius:50px;
+    padding:15px 40px;
+    text-align:center;
+    font-size:1.8rem;
+    font-weight:600;
+    margin-bottom:30px;
+    border:1px solid rgba(255,255,255,.05);
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+        .card-header span{
+            font-size:13px;
+            color:#d4d9f5;
+            display:block;
+            margin-top:5px;
+        }
+
+        select{
+            width:100%;
+            padding:14px;
+            margin-bottom:14px;
+            border-radius:10px;
+            border:2px solid #7da2ff;
+            background:#203d83;
+            color:white;
+            font-size:15px;
+            outline:none;
+        }
+
+        select option{
+            background:#203d83;
+        }
+
+        button{
+            display:block;
+            margin:20px auto;
+            width:220px;
+            padding:14px;
+            border:none;
+            border-radius:10px;
+            background:#3b5ec7;
+            color:white;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        button:hover{
+            background:#4f76ea;
+        }
+
+        .links{
+            text-align:center;
+            margin-top:15px;
+        }
+
+        .links a{
+            color:#8fd3ff;
+            text-decoration:none;
+            font-weight:bold;
+            margin:0 15px;
+        }
+
+        .links a:hover{
+            text-decoration:underline;
+        }
+
+        .result{
+            margin-top:25px;
+            text-align:center;
+            font-size:22px;
+            font-weight:bold;
+            color:#8fd3ff;
+        }
+
+        table{
+            width:100%;
+            margin-top:20px;
+            border-collapse:collapse;
+            overflow:hidden;
+            border-radius:10px;
+        }
+
+        th{
+            background:#3b5ec7;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            background:rgba(255,255,255,.05);
+            color:white;
+            padding:10px;
+            text-align:center;
+            border-bottom:1px solid rgba(255,255,255,.1);
+        }
+        @media(max-width:900px){
+            .sidebar{
+                width:100%;
+                height:auto;
+                background:#081427;
+            }
+        }
+        .sidebar{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.sidebar-bottom{
+    margin-top:auto;
+}
+
+.home-btn{
+    display:block;
+    text-align:center;
+    background:rgba(58,74,133,.6);
+}
+
+.home-btn:hover{
+    background:#4f76ea;
+    transform:translateX(0); /* removes side slide effect */
+}
+
+
+        
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-top">
+
+            <div class="logo-area">
+                <h1>
+                    Laptop<br>
+                    Price<br>
+                    Predictor
+                </h1>
+
+                <!-- NEW: Description -->
+                <p style="
+                    margin-top:20px;
+                    font-size:0.85rem;
+                    color:rgba(255,255,255,0.7);
+                    line-height:1.5;
+                ">
+                    Predict laptop prices using machine learning based on brand,
+                    specs, and hardware configuration. Select options step-by-step
+                    to generate accurate estimates and similar laptop matches.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- NEW: bottom home button only -->
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('home') }}" class="nav-item home-btn">
+                🏠 Home
+            </a>
+        </div>
+
+    </aside>
+
+
+
+    <div class="content">
+
+        <div class="card">
+
+
+                <div class="card-header">
+                    💻 LAPTOP PRICE PREDICTOR
+                    <span>WITH BUDGET-FRIENDLY OPTIONS</span>
+                </div>
+
+                <div class="predictor-container">
+
+                <form method="POST" action="/predict">
+
+                <select id="company" name="company" required>
+                    <option disabled selected>Select Brand</option>
+                    {% for c in companies %}
+                    <option value="{{ c }}">{{ c }}</option>
+                    {% endfor %}
+                </select>
+
+                <select id="type" name="type" required>
+                    <option disabled selected>Select Type</option>
+                    {% for t in types %}
+                    <option value="{{ t }}">{{ t }}</option>
+                    {% endfor %}
+                </select>
+
+                <select id="ram" name="ram" required>
+                    <option disabled selected>Select RAM</option>
+                    {% for r in rams %}
+                    <option value="{{ r }}">{{ r }}</option>
+                    {% endfor %}
+                </select>
+
+                <select id="cpu" name="cpu" required>
+                    <option disabled selected>Select CPU</option>
+                    {% for c in cpus %}
+                    <option value="{{ c }}">{{ c }}</option>
+                    {% endfor %}
+                </select>
+
+                <select id="gpu" name="gpu" required>
+                    <option disabled selected>Select GPU</option>
+                    {% for g in gpus %}
+                    <option value="{{ g }}">{{ g }}</option>
+                    {% endfor %}
+                </select>
+
+                <select id="os" name="os" required>
+                    <option disabled selected>Select Operating System</option>
+                    {% for o in oses %}
+                    <option value="{{ o }}">{{ o }}</option>
+                    {% endfor %}
+                </select>
+
+                <select id="inches" name="inches" required>
+                    <option disabled selected>Select Screen Size (Inches)</option>
+                    {% for i in inches %}
+                    <option value="{{ i }}">{{ i }}</option>
+                    {% endfor %}
+                </select>
+
+                <select id="weight" name="weight" required>
+                    <option disabled selected>Select Weight</option>
+                    {% for w in weights %}
+                    <option value="{{ w }}">{{ w }}</option>
+                    {% endfor %}
+                </select>
+
+                <select id="memory" name="memory" required>
+                    <option disabled selected>Select Memory</option>
+                    {% for m in memories %}
+                    <option value="{{ m }}">{{ m }}</option>
+                    {% endfor %}
+                </select>
+
+                <script>
+                    const laptopData = {{ dropdown_data | tojson | safe }};
+                </script>
+
+                <select id="screen" name="screen" required>
+                    <option disabled selected>Select Screen Resolution</option>
+                    {% for s in screens %}
+                    <option value="{{ s }}">{{ s }}</option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">Predict Price</button>
+
+            </form>
+
+
+
+            {% if prediction_php is defined %}
+            <div class="result">
+                💰 Predicted Price
+                <br><br>
+                ₱{{ prediction_php }} PHP
+                <br>
+                <span style="font-size:14px;color:#cfd8ff;">
+                    (€{{ prediction_eur }} EUR)
+                </span>
+            </div>
+            {% endif %}
+
+            {% if recommendations is defined and recommendations|length > 0 %}
+
+            <div class="result">
+                🔎 Similar Laptops Found
+            </div>
+
+            <table>
+                <tr>
+                    <th>Company</th>
+                    <th>Type</th>
+                    <th>RAM</th>
+                    <th>CPU</th>
+                    <th>GPU</th>
+                    <th>OS</th>
+                    <th>EUR</th>
+                    <th>PHP</th>
+                </tr>
+
+                {% for laptop in recommendations %}
+                <tr>
+                    <td>{{ laptop.Company }}</td>
+                    <td>{{ laptop.TypeName }}</td>
+                    <td>{{ laptop.Ram }}</td>
+                    <td>{{ laptop.Cpu }}</td>
+                    <td>{{ laptop.Gpu }}</td>
+                    <td>{{ laptop.OpSys }}</td>
+                    <td>{{ laptop.Price_euros }}</td>
+                    <td>{{ laptop.Price_PHP }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            {% endif %}
+
+          </div> <!-- predictor-container -->
+
+        </div> <!-- card -->
+
+    </div> <!-- content -->
+
+</div> <!-- container -->
+
+
+<script>
+
+const company = document.getElementById("company");
+const type = document.getElementById("type");
+const ram = document.getElementById("ram");
+const cpu = document.getElementById("cpu");
+const gpu = document.getElementById("gpu");
+const os = document.getElementById("os");
+const inches = document.getElementById("inches");
+const weight = document.getElementById("weight");
+const memory = document.getElementById("memory");
+const screen = document.getElementById("screen");
+
+function resetDropdown(dropdown, placeholder){
+    dropdown.innerHTML =
+        `<option disabled selected>${placeholder}</option>`;
+}
+
+function fillDropdown(dropdown, values){
+    values.forEach(v=>{
+        const option=document.createElement("option");
+        option.value=v;
+        option.textContent=v;
+        dropdown.appendChild(option);
+    });
+}
+
+company.addEventListener("change", function(){
+
+    resetDropdown(type,"Select Type");
+
+    const filtered =
+        laptopData.filter(
+            x => x.Company === company.value
+        );
+
+    const types =
+        [...new Set(filtered.map(x=>x.TypeName))];
+
+    fillDropdown(type,types);
+});
+
+type.addEventListener("change", function(){
+
+    resetDropdown(ram,"Select RAM");
+
+    const filtered =
+        laptopData.filter(
+            x =>
+            x.Company===company.value &&
+            x.TypeName===type.value
+        );
+
+    const rams =
+        [...new Set(filtered.map(x=>x.Ram))];
+
+    fillDropdown(ram,rams);
+});
+
+ram.addEventListener("change", function(){
+
+    resetDropdown(cpu,"Select CPU");
+
+    const filtered =
+        laptopData.filter(
+            x =>
+            x.Company===company.value &&
+            x.TypeName===type.value &&
+            String(x.Ram)===ram.value
+        );
+
+    const cpus =
+        [...new Set(filtered.map(x=>x.Cpu))];
+
+    fillDropdown(cpu,cpus);
+});
+
+cpu.addEventListener("change", function(){
+
+    resetDropdown(gpu,"Select GPU");
+
+    const filtered =
+        laptopData.filter(
+            x =>
+            x.Company===company.value &&
+            x.TypeName===type.value &&
+            String(x.Ram)===ram.value &&
+            x.Cpu===cpu.value
+        );
+
+    const gpus =
+        [...new Set(filtered.map(x=>x.Gpu))];
+
+    fillDropdown(gpu,gpus);
+});
+
+gpu.addEventListener("change", function(){
+
+    resetDropdown(os,"Select Operating System");
+
+    const filtered =
+        laptopData.filter(
+            x =>
+            x.Company===company.value &&
+            x.TypeName===type.value &&
+            String(x.Ram)===ram.value &&
+            x.Cpu===cpu.value &&
+            x.Gpu===gpu.value
+        );
+
+    const oses =
+        [...new Set(filtered.map(x=>x.OpSys))];
+
+    fillDropdown(os,oses);
+});
+
+os.addEventListener("change", function(){
+
+    resetDropdown(inches, "Select Screen Size");
+
+    const filtered =
+        laptopData.filter(
+            x =>
+            x.Company===company.value &&
+            x.TypeName===type.value &&
+            String(x.Ram)===ram.value &&
+            x.Cpu===cpu.value &&
+            x.Gpu===gpu.value &&
+            x.OpSys===os.value
+        );
+
+    const inchesList =
+        [...new Set(filtered.map(x=>x.Inches))];
+
+    fillDropdown(inches, inchesList);
+});
+
+inches.addEventListener("change", function(){
+
+    resetDropdown(weight,"Select Weight");
+
+    const filtered =
+        laptopData.filter(
+            x =>
+            x.Company===company.value &&
+            x.TypeName===type.value &&
+            String(x.Ram)===ram.value &&
+            x.Cpu===cpu.value &&
+            x.Gpu===gpu.value &&
+            x.OpSys===os.value &&
+            String(x.Inches)===inches.value
+        );
+
+    const weights =
+        [...new Set(filtered.map(x=>x.Weight))];
+
+    fillDropdown(weight, weights);
+});
+
+weight.addEventListener("change", function(){
+
+    resetDropdown(memory,"Select Memory");
+
+    const filtered =
+        laptopData.filter(
+            x =>
+            x.Company===company.value &&
+            x.TypeName===type.value &&
+            String(x.Ram)===ram.value &&
+            x.Cpu===cpu.value &&
+            x.Gpu===gpu.value &&
+            x.OpSys===os.value &&
+            String(x.Inches)===inches.value &&
+            String(x.Weight)===weight.value
+        );
+
+    const memories =
+        [...new Set(filtered.map(x=>x.Memory))];
+
+    fillDropdown(memory, memories);
+});
+
+memory.addEventListener("change", function(){
+
+    resetDropdown(screen,"Select Screen Resolution");
+
+    const filtered =
+        laptopData.filter(
+            x =>
+            x.Company===company.value &&
+            x.TypeName===type.value &&
+            String(x.Ram)===ram.value &&
+            x.Cpu===cpu.value &&
+            x.Gpu===gpu.value &&
+            x.OpSys===os.value &&
+            String(x.Inches)===inches.value &&
+            String(x.Weight)===weight.value &&
+            x.Memory===memory.value
+        );
+
+    const screens =
+        [...new Set(filtered.map(x=>x.ScreenResolution))];
+
+    fillDropdown(screen, screens);
+});
+
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EDA Dashboard</title>
+
+    <style>
+        :root {
+            --bg-img: url("/static/images/background_image.jpg");
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            background:
+                linear-gradient(rgba(5,15,40,0.35), rgba(5,15,40,0.35)),
+                var(--bg-img);
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            color:white;
+            height:100vh;
+            overflow:hidden;
+            display:flex;
+        }
+
+        /* SIDEBAR */
+        .sidebar{
+            width:260px;
+            height:100vh;
+            background:#081427;
+            display:flex;
+            flex-direction:column;
+            justify-content:space-between;
+            padding:40px 25px;
+            border-right:1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo{
+            font-size:1.3rem;
+            font-weight:700;
+            letter-spacing:1.5px;
+            line-height:1.3;
+            text-transform:uppercase;
+            color:white;
+        }
+
+        .sidebar-desc{
+            margin-top:25px;
+            font-size:0.85rem;
+            color:rgba(255,255,255,0.7);
+            line-height:1.5;
+        }
+
+        .nav-btn{
+            text-decoration:none;
+            color:#cbd5e0;
+            background:rgba(255,255,255,0.08);
+            padding:14px 20px;
+            border-radius:8px;
+            font-size:0.95rem;
+            font-weight:500;
+            transition:all .3s ease;
+            display:block;
+            margin-bottom:10px;
+        }
+
+        .nav-btn:hover{
+            background:rgba(58,74,133,.6);
+            color:white;
+            transform:translateX(5px);
+        }
+
+        .nav-btn.active{
+            background:#3b5ec7;
+            color:white;
+        }
+
+        .nav-bottom{
+            margin-top:auto;
+        }
+
+        /* MAIN */
+        .main{
+            flex:1;
+            padding:25px 60px;
+            overflow:hidden;
+        }
+
+        .dashboard-card{
+            height:calc(100vh - 50px);
+            background:linear-gradient(135deg, rgba(10,20,50,.97), rgba(0,15,45,.97));
+            border-radius:35px;
+            padding:30px;
+            border:1px solid rgba(255,255,255,.05);
+            box-shadow:0 20px 50px rgba(0,0,0,.6);
+        }
+
+        .dashboard-header{
+            background:linear-gradient(90deg,#16203d,#0d142b);
+            border-radius:50px;
+            padding:15px 40px;
+            text-align:center;
+            font-size:1.5rem;
+            font-weight:600;
+            margin-bottom:20px;
+            border:1px solid rgba(255,255,255,.05);
+            box-shadow:0 10px 30px rgba(0,0,0,.4);
+        }
+
+        .dashboard-scroll{
+            height:calc(100% - 110px);
+            overflow-y:auto;
+            padding:30px;
+            border-radius:25px;
+            background:linear-gradient(135deg, rgba(50,80,160,.9), rgba(5,25,70,.95));
+            border:1px solid rgba(255,255,255,.08);
+        }
+
+        .dashboard-scroll::-webkit-scrollbar{ width:12px; }
+        .dashboard-scroll::-webkit-scrollbar-track{ background:rgba(255,255,255,.15); border-radius:20px; }
+        .dashboard-scroll::-webkit-scrollbar-thumb{ background:#5d7fcf; border-radius:20px; }
+
+        .card{
+            background:rgba(10,20,60,.45);
+            padding:25px;
+            margin-bottom:25px;
+            border-radius:20px;
+            border:1px solid rgba(255,255,255,.08);
+        }
+
+        .figure-title{
+            font-weight:bold;
+            margin-bottom:10px;
+            color:#8fd3ff;
+        }
+
+        img{
+            width:100%;
+            border-radius:12px;
+        }
+
+        .explain{
+            margin-top:10px;
+            color:#bbb;
+            line-height:1.5;
+        }
+
+        table{
+            width:100%;
+            margin-top:15px;
+            border-collapse:collapse;
+            color:white;
+        }
+
+        th, td{
+            padding:12px;
+            text-align:left;
+        }
+
+        thead tr{
+            border-bottom:1px solid rgba(255,255,255,0.3);
+        }
+
+        tbody tr{
+            border-bottom:1px solid rgba(255,255,255,0.1);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <div>
+        <div class="logo">EDA DASHBOARD</div>
+
+        <div class="sidebar-desc">
+            This EDA Dashboard shows data insights behind laptop prices.
+            It visualizes relationships between specifications such as RAM,
+            CPU, GPU, and brand, helping you understand how the model predicts prices.
+        </div>
+    </div>
+
+    <div class="nav-bottom">
+        <a class="nav-btn active" href="/">🏠 Home</a>
+    </div>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="dashboard-card">
+
+    <div class="dashboard-header">
+        📊 EDA DASHBOARD
+    </div>
+
+    <div class="dashboard-scroll">
+
+        <!-- MODEL COMPARISON -->
+        <div class="card">
+            <h2>📈 Model Comparison</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>R² Score</th>
+                        <th>MAE (PHP)</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in results %}
+                    <tr>
+                        <td>{{ row.Model }}</td>
+                        <td>{{ "%.4f"|format(row["R2 Score"]) }}</td>
+                        <td>₱{{ "%.2f"|format(row["MAE (PHP)"]) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- GRAPHS -->
+        <div class="card">
+            <div class="figure-title">Figure 1: Laptop Price Distribution</div>
+            <img src="data:image/png;base64,{{ graph1 }}">
+            <div class="explain">Distribution of laptop prices across dataset.</div>
+        </div>
+
+        <div class="card">
+            <div class="figure-title">Figure 2: Company Market Share</div>
+            <img src="data:image/png;base64,{{ graph2 }}">
+            <div class="explain">Shows dominant laptop brands.</div>
+        </div>
+
+        <div class="card">
+            <div class="figure-title">Figure 3: Company vs Price</div>
+            <img src="data:image/png;base64,{{ graph3 }}">
+            <div class="explain">Average price differences between brands.</div>
+        </div>
+
+        <div class="card">
+            <div class="figure-title">Figure 4: RAM vs Price</div>
+            <img src="data:image/png;base64,{{ graph4 }}">
+            <div class="explain">Higher RAM usually increases price.</div>
+        </div>
+
+        <div class="card">
+            <div class="figure-title">Figure 5: GPU vs Price</div>
+            <img src="data:image/png;base64,{{ graph5 }}">
+            <div class="explain">GPU strongly affects laptop price.</div>
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</body>
+</html>

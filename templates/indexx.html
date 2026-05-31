@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptop Price Predictor UI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #050a18;
+            color: white;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .app-container {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 260px;
+
+            background:
+                linear-gradient(rgba(5, 15, 40, 0.85), rgba(5, 15, 40, 0.85)),
+                url("{{ url_for('static', filename='images/background_image.jpg') }}");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            padding: 40px 25px;
+
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-area h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            line-height: 1.3;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 45px;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: #cbd5e0;
+
+            background: rgba(255,255,255,0.08);
+
+            padding: 14px 20px;
+
+            border-radius: 8px;
+
+            font-size: 0.95rem;
+            font-weight: 500;
+
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover {
+            background: rgba(58, 74, 133, 0.6);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: rgba(52, 74, 145, 0.45);
+            color: white;
+            box-shadow: 0 0 15px rgba(52, 74, 145, 0.3);
+        }
+
+
+        /* MAIN */
+
+        .main-content {
+            flex: 1;
+            padding: 25px 60px;   /* 🔥 reduced from 40px → moves everything up */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-bar {
+            margin-bottom: 35px;  /* 🔥 reduced from 60px */
+        }
+
+        .header-pill {
+            background: linear-gradient(90deg, #16203d, #0d142b);
+            width: 100%;
+            padding: 15px 40px;
+            border-radius: 50px;
+
+            display: flex;
+            align-items: center;
+            gap: 20px;
+
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .header-pill img {
+            width: 45px;
+        }
+
+        .header-pill span {
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            font-family: Georgia, serif;
+        }
+
+        /* HERO */
+
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 0px;   /* 🔥 lifted up */
+        }
+
+        .hero-text {
+            max-width: 550px;
+        }
+
+        .hero-text h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .purple-text {
+            color: #a29bfe;
+            margin-bottom: 25px;
+        }
+
+        .hero-text p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .hero-visual {
+            position: relative;
+            padding: 40px;
+        }
+
+
+        .laptop-img {
+            width: 380px;
+            display: block;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
+        }
+
+        .glow-bg {
+            position: absolute;
+            width: 400px;
+            height: 250px;
+            background: rgba(58, 74, 133, 0.5);
+            border-radius: 50px;
+            right: 0;
+            top: 60px;
+            z-index: 1;
+            filter: blur(60px);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-top">
+
+            <div class="logo-area">
+                <h1>
+                    Laptop<br>
+                    Price<br>
+                    Predictor
+                </h1>
+            </div>
+
+            <nav class="nav-menu">
+
+                <a href="{{ url_for('predictor') }}" class="nav-item active">
+                    Predictor
+                </a>
+
+                <a href="{{ url_for('eda') }}" class="nav-item">
+                    EDA Dashboard
+                </a>
+
+                <a href="{{ url_for('laptops') }}" class="nav-item">
+                    Dataset
+                </a>
+
+            </nav>
+
+        </div>
+
+
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="header-bar">
+            <div class="header-pill">
+                <a href="https://www.flaticon.com/free-icons/computer" title="computer icons"></a>
+                <span>Laptop Price Predictor</span>
+            </div>
+        </header>
+
+        <section class="hero-section">
+
+            <div class="hero-text">
+
+                <h3>Predict Laptop Prices</h3>
+
+                <h3 class="purple-text">
+                    Instantly Using <br>
+                    Machine Learning
+                </h3>
+
+                <p>
+                    Compare specifications and estimate laptop prices
+                    using AI-powered prediction models.
+                </p>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="glow-bg"></div>
+
+                <div class="image-frame">
+                    <img src="{{ url_for('static', filename='images/laptop.png') }}" class="laptop-img">
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
